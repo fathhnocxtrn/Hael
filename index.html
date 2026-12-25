@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16090d">
+<title>For Hansel ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  --bg: #10080b;
+  --panel: #1b0d12;
+  --panel2: #241018;
+  --red: #a52b48;
+  --pink: #e9a2b2;
+  --soft: #f4dce2;
+  --muted: #a98c95;
+  --white: #fff4f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(119,25,52,.20), transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(111,29,52,.17), transparent 35%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image: radial-gradient(#fff 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+  z-index: 0;
+}
+
+.ambient {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  background: rgba(156,32,66,.17);
+  pointer-events: none;
+  animation: ambientMove 9s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.ambient.one {
+  top: -100px;
+  left: -100px;
+}
+
+.ambient.two {
+  right: -100px;
+  bottom: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes ambientMove {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(50px,35px) scale(1.2); }
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 32px),760px);
+  margin: 0 auto;
+  padding: 35px 0 46px;
+}
+
+.progress-area {
+  margin-bottom: 30px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.progress-track {
+  height: 3px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.09);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg,#85213c,#e9a2b2);
+  border-radius: 10px;
+  transition: width .6s ease;
+  box-shadow: 0 0 12px rgba(233,162,178,.4);
+}
+
+.page {
+  display: none;
+  animation: pageIn .7s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.hero-symbol {
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgba(233,162,178,.35);
+  background: rgba(165,43,72,.12);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 29px;
+  color: var(--pink);
+  margin-bottom: 30px;
+  box-shadow: 0 0 35px rgba(165,43,72,.15);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 48px rgba(233,162,178,.25);
+  }
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: clamp(42px,9vw,70px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.section-heading {
+  font-size: clamp(34px,7vw,48px);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-heading span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 580px;
+}
+
+.panel {
+  background: linear-gradient(145deg,rgba(37,17,26,.92),rgba(24,11,17,.94));
+  border: 1px solid rgba(233,162,178,.13);
+  border-radius: 18px;
+  padding: 26px;
+  margin-top: 28px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.15);
+}
+
+.panel p {
+  color: #d9c0c8;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.panel p + p {
+  margin-top: 14px;
+}
+
+.quote {
+  border-left: 2px solid var(--red);
+  padding-left: 17px;
+  margin-top: 24px;
+  color: var(--pink);
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.small-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--pink);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.story-list {
+  position: relative;
+  margin-top: 32px;
+  padding-left: 22px;
+}
+
+.story-list::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 15px;
+  width: 1px;
+  background: linear-gradient(var(--pink),rgba(233,162,178,.08));
+}
+
+.story-item {
+  position: relative;
+  padding: 0 0 32px 18px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: .7s ease;
+}
+
+.story-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-item::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  background: var(--pink);
+  border-radius: 50%;
+  box-shadow: 0 0 13px rgba(233,162,178,.5);
+}
+
+.story-date {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.story-item h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.story-item p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+.confession-box {
+  text-align: center;
+  padding: 36px 25px;
+}
+
+.confession-box .heart {
+  color: var(--pink);
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+
+.confession-box h2 {
+  font-size: clamp(34px,7vw,48px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.confession-box h2 span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.confession-box p {
+  color: #d9c0c8;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 490px;
+  margin: 0 auto;
+}
+
+.signature {
+  color: var(--pink);
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  margin-top: 25px;
+  font-size: 20px;
+}
+
+.answer-title {
+  text-align: center;
+  font-size: clamp(38px,8vw,55px);
+  margin-bottom: 14px;
+}
+
+.answer-title span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.answer-subtitle {
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.answer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid rgba(233,162,178,.35);
+  background: transparent;
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s ease;
+  min-width: 125px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--pink);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg,#8c2440,#b33d5b);
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(165,43,72,.2);
+}
+
+.btn.primary:hover:not(:disabled) {
+  box-shadow: 0 10px 35px rgba(165,43,72,.4);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* GLASS CAPSULE NAVIGATION */
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 42px;
+  gap: 12px;
+}
+
+/* BASE GLASS BUTTON */
+
+.nav-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: rgba(255,244,246,.045);
+  border: 1px solid rgba(233,162,178,.25);
+  color: rgba(244,220,226,.8);
+
+  font-family: 'DM Sans',sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  padding: 9px 20px;
+  min-width: auto;
+  border-radius: 100px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.12),
+    inset 0 -1px 1px rgba(0,0,0,.12),
+    0 5px 18px rgba(0,0,0,.15);
+
+  cursor: pointer;
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    color .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+}
+
+/* LIGHT REFLECTION */
+
+.nav-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.16),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.nav-btn:hover::before {
+  left: 150%;
+}
+
+/* BACK BUTTON */
+
+#prevBtn:hover:not(:disabled) {
+  background: rgba(233,162,178,.10);
+  border-color: rgba(233,162,178,.5);
+  color: var(--pink);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.16),
+    0 5px 22px rgba(233,162,178,.12);
+
+  transform: translateY(-2px);
+}
+
+/* CONTINUE BURGUNDY GLASS */
+
+#nextBtn {
+  background: linear-gradient(
+    135deg,
+    rgba(125,27,55,.78),
+    rgba(165,43,72,.58)
+  );
+
+  border: 1px solid rgba(233,162,178,.4);
+  color: #fff0f4;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.2),
+    inset 0 -1px 2px rgba(30,0,10,.2),
+    0 5px 20px rgba(125,27,55,.25);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* CONTINUE HOVER */
+
+#nextBtn:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    rgba(157,39,72,.9),
+    rgba(190,65,96,.78)
+  );
+
+  border-color: rgba(255,190,207,.65);
+  color: #ffffff;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.25),
+    0 6px 25px rgba(165,43,72,.35),
+    0 0 15px rgba(233,162,178,.12);
+
+  transform: translateY(-2px);
+}
+
+/* PRESS EFFECT */
+
+.nav-btn:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+/* DISABLED STATE */
+
+.nav-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 45px;
+  color: #765560;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* SPARKLES */
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  color: rgba(255,220,230,.65);
+  animation: sparkleFloat 5s linear forwards;
+  z-index: 3;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(.5) rotate(0);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.3) rotate(120deg);
+  }
+}
+
+/* YES: LOVE EXPLOSION */
+
+#celebration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 35;
+  display: none;
+}
+
+#celebration.active {
+  display: block;
+}
+
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #ffb5c8;
+  text-shadow:
+    0 0 8px #ff8eae,
+    0 0 20px rgba(255,105,150,.8),
+    0 0 35px rgba(255,105,150,.4);
+  animation: loveBurst var(--duration) cubic-bezier(.15,.65,.35,1) forwards;
+  opacity: 0;
+  will-change: transform,opacity;
+}
+
+@keyframes loveBurst {
+  0% {
+    transform: translate(-50%,-50%) scale(.2) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1.4) rotate(15deg);
+  }
+  100% {
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(var(--scale))
+      rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+/* NO: FALLING FLOWERS */
+
+#softEnding {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 35;
+  display: none;
+  background: rgba(10,3,6,.18);
+  backdrop-filter: blur(1px);
+}
+
+#softEnding.active {
+  display: block;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  color: #d99aaa;
+  text-shadow: 0 0 10px rgba(220,140,165,.25);
+  opacity: 0;
+  animation: flowerFall var(--duration) linear forwards;
+  will-change: transform,opacity;
+}
+
+@keyframes flowerFall {
+  0% {
+    transform: translate3d(0,-30px,0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .85; }
+  50% {
+    transform: translate3d(var(--drift),50vh,0) rotate(180deg);
+    opacity: .75;
+  }
+  100% {
+    transform: translate3d(var(--drift-end),110vh,0) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+/* RESULT CARDS */
+
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(12,4,8,.84);
+  backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+
+.result-overlay.active {
+  display: flex;
+  animation: pageIn .6s ease;
+}
+
+/* WRAPPER FOR RESULT CARD + SCREENSHOT NOTE */
+
+.result-content {
+  width: min(100%,440px);
+  margin: auto;
+}
+
+.result-content .result-card {
+  width: 100%;
+}
+
+.result-content .screenshot-note {
+  margin-top: 14px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.result-card {
+  width: min(100%,440px);
+  padding: 38px 28px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#2a111c,#190b11);
+  border: 1px solid rgba(233,162,178,.2);
+  text-align: center;
+  box-shadow: 0 20px 80px rgba(0,0,0,.4);
+}
+
+.result-symbol {
+  font-size: 30px;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.result-card h2 {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+
+.result-card p {
+  font-size: 13px;
+  color: #d9c0c8;
+  line-height: 2;
+}
+
+.result-card .signature {
+  margin-bottom: 25px;
+}
+
+.result-card .btn {
+  margin-top: 8px;
+}
+
+/* SCREENSHOT REQUEST */
+
+.screenshot-note {
+  margin-top: 24px;
+  margin-bottom: 22px;
+  padding: 18px;
+  border: 1px solid rgba(233,162,178,.16);
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+}
+
+.screenshot-note .note-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--pink);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.screenshot-note p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #d9c0c8;
+}
+
+.screenshot-note p + p {
+  margin-top: 9px;
+}
+
+@media (max-width:520px) {
+  .shell {
+    width: min(calc(100% - 34px),760px);
+    padding-top: 26px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .hero {
+    min-height: 65vh;
+  }
+
+  .navigation {
+    margin-top: 32px;
+  }
+
+  .answer-buttons {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 13px 26px;
+    min-width: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.love-envelope {
+  width: 125px;
+  height: 105px;
+  margin: 0 auto 30px;
+  display: grid;
+  place-items: center;
+  animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+.envelope {
+  position: relative;
+  width: 110px;
+  height: 75px;
+  background: linear-gradient(145deg, #9e3453, #4d142b);
+  border: 1px solid #d87596;
+  border-radius: 7px;
+  box-shadow: 0 0 20px #a72b503d;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c15b7b;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  border-radius: 7px 7px 0 0;
+  z-index: 1;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  color: #ffd0dc;
+  font-size: 42px;
+  text-shadow:
+    0 0 8px #ff9fbd,
+    0 0 18px #ff4f85,
+    0 0 30px #ff1744;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<div class="shell">
+
+  <div class="progress-area">
+    <div class="progress-info">
+      <span>Just Between Us</span>
+      <span id="progressText">01 / 05</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 1: WELCOME -->
+
+  <section class="page active" id="page1">
+    <div class="hero">
+      <div class="love-envelope">
+        <div class="envelope">
+          <span class="envelope-heart">♡</span>
+        </div>
+      </div>
+
+      <h1>Hey,<br><span>My Hansel.</span></h1>
+
+      <p class="hero-description">
+      This is for you,
+      a little something I made with feelings I couldn't quite put into words.
+      There are things I want you to know, and I hope you'll find them somewhere in these pages.
+      So, take your time. Every word here is meant for you. ♡
+      </p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: WHAT YOU MEAN TO ME -->
+
+  <section class="page" id="page2">
+    <div class="eyebrow">What you mean to me</div>
+
+    <h2 class="section-heading">
+      You became more<br><span>than a passing thought.</span>
+    </h2>
+
+    <p class="description">
+      Sometimes, the meaning of someone's presence is understood
+      long before we know how to put it into words.
+    </p>
+
+    <div class="panel">
+
+      <div class="small-label">A thought about you</div>
+
+      <p>
+        Aku pernah berpikir bahwa seseorang hadir dalam hidup kita
+        hanya untuk mengisi beberapa bagian dari hari, lalu perlahan
+        menjadi bagian dari masa lalu.
+      </p>
+
+      <p>
+        But somehow, you made me question that thought.
+      </p>
+
+      <p>
+        Kehadiran seseorang mungkin tidak selalu mengubah keadaan
+        di sekitarnya. Kadang, yang berubah justru cara kita
+        memandang hal-hal sederhana. Sesuatu yang tadinya biasa
+        saja bisa terasa berbeda karena kita tahu ada seseorang
+        yang ingin kita bagi cerita dengannya.
+      </p>
+
+      <p>
+        And that's what happened to me.
+      </p>
+
+      <p>
+        Aku ga ingin mendefinisikan kamu hanya dari seberapa
+        sering kita bicara, seberapa banyak perhatian yang kamu
+        berikan, atau seberapa indah hal-hal yang pernah kita lalui.
+        Because to me, you are not just a collection of good moments.
+      </p>
+
+      <p>
+        You are someone whose existence slowly found its own place
+        in my thoughts.
+      </p>
+
+      <div class="quote">
+        Some people don't have to change your whole world
+        to become an important part of it.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 3: WHAT I HOPE FOR US -->
+
+  <section class="page" id="page3">
+    <div class="eyebrow">What I hope for us</div>
+
+    <h2 class="section-heading">
+      Not perfect,<br><span>just honest.</span>
+    </h2>
+
+    <p class="description">
+      I don't expect a perfect story. I hope for something
+      genuine enough to be worth understanding.
+    </p>
+
+    <div class="story-list">
+
+      <div class="story-item">
+        <div class="story-date">UNDERSTANDING</div>
+        <h3>Room to be ourselves.</h3>
+        <p>
+          Aku ingin kita punya ruang untuk menjadi diri sendiri
+          tanpa harus merasa takut dianggap kurang. Kita ga
+          harus selalu punya cara berfikir yang sama untuk
+          bisa saling memahami.
+        </p>
+      </div>
+
+      <div class="story-item">
+        <div class="story-date">COMMUNICATION</div>
+        <h3>Words before assumptions.</h3>
+        <p>
+          Kalau ada sesuatu yang mengganggu fikiran, aku harap
+          kita bisa membicarakannya. Bukan saling menebak,
+          bukan membiarkan hal kecil tumbuh menjadi jarak.
+        </p>
+      </div>
+
+      <div class="story-item">
+        <div class="story-date">PATIENCE</div>
+        <h3>Learning each other.</h3>
+        <p>
+          Aku ingin kita belajar bahwa memahami seseorang bukan
+          berarti harus selalu setuju dengannya. Sometimes,
+          it means being willing to listen even when we see
+          things differently.
+        </p>
+      </div>
+
+      <div class="story-item">
+        <div class="story-date">WHEN THINGS GET HARD</div>
+        <h3>Still on the same side.</h3>
+        <p>
+          Kalau suatu hari keadaan tidak semudah sekarang,
+          aku harap kita tidak buru-buru menjadikan satu sama
+          lain sebagai lawan. We should face the problem,
+          not each other.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="quote">
+      I don't need us to have all the answers.
+      I just hope we never stop trying to understand the questions.
+    </div>
+
+  </section>
+
+  <!-- PAGE 4: CONFESSION -->
+
+  <section class="page" id="page4">
+    <div class="eyebrow">A thought I want you to know</div>
+
+    <div class="panel confession-box">
+      <div class="heart">♡</div>
+
+      <h2>
+        If I choose you,<br><span>I choose the reality of you.</span>
+      </h2>
+
+      <p>
+        El, aku gamau menyukai seseorang hanya karena versi
+        terbaik yang bisa dia tunjukkan. Aku juga ingin mengenal
+        bagian dirinya yang mungkin tidak selalu mudah dipahami.
+      </p>
+
+      <p>
+        Aku tahu kita punya kekurangan, punya batas, dan punya
+        hal-hal yang masih perlu dipelajari. Aku pun begitu.
+        Jadi, aku ga akan datang dengan janji bahwa aku akan
+        selalu benar, selalu mengerti, atau tidak pernah
+        membuat kesalahan.
+      </p>
+
+      <p>
+        But I can promise you this: I want to be honest with you.
+      </p>
+
+      <p>
+        Aku ingin kita bisa saling mengingatkan tanpa merendahkan,
+        saling memberi ruang tanpa menjauh, dan saling menjaga
+        tanpa merasa memiliki hak untuk mengatur seluruh hidup
+        satu sama lain.
+      </p>
+
+      <p>
+        Because love, to me, should never feel like losing yourself
+        just to keep someone. 
+        It should feel like having someone beside you while both
+        of you continue becoming better versions of yourselves.
+      </p>
+
+      <p>
+        And if I get to experience that with you, I would be grateful.
+      </p>
+
+      <div class="signature">—Ree B, Hayes.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: YOUR ANSWER -->
+
+  <section class="page" id="page5">
+    <div class="eyebrow" style="text-align:center;">
+      From me, to you
+    </div>
+
+    <h2 class="answer-title">
+      So, Hansel...<br><span>what do you say?</span>
+    </h2>
+
+    <p class="answer-subtitle">
+      aku ingin hubungan ini menjadi lebih dari sekadar dua orang yang saling menemani hari-hari.
+      Aku ingin kita bisa jadi pasangan sekaligus teman, tempat bercerita, tempat pulang, pendengar yang baik, dan seseorang yang bisa saling merangkul ketika keadaan sedang ga mudah.
+      Aku ga bisa menjanjikan semuanya akan selalu sempurna. But I'll do my best to be someone you can feel safe with.
+      Aku akan berusaha menjadi pasangan yang baik buat kamu, selalu ada sebisaku, menjaga perasaan kamu, dan menciptakan lebih banyak alasan untuk kita bahagia bersama.
+    </p>
+
+    <div class="panel">
+      <div class="small-label" style="text-align:center;">
+        So, here's my question 
+      </div>
+
+      <p style="
+        text-align:center;
+        font-family:'Playfair Display',serif;
+        font-size:23px;
+        color:var(--white);
+        line-height:1.6;
+      ">
+        Hansel, would you be mine?
+      </p>
+
+      <div class="answer-buttons">
+        <button class="btn primary" onclick="chooseAnswer('yes')">
+          YES, I DO ♡
+        </button>
+
+        <button class="btn" onclick="chooseAnswer('no')">
+          NO
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATION -->
+
+  <div class="navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>
+      ← PREVIOUS
+    </button>
+
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">
+      CONTINUE →
+    </button>
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE, SIGNED BY HAYES  · 2027
+  </div>
+
+</div>
+
+<!-- ANIMATION CONTAINERS -->
+
+<div id="celebration"></div>
+<div id="softEnding"></div>
+
+<!-- YES RESULT -->
+
+<div class="result-overlay" id="yesResult">
+  <div class="result-content">
+
+    <div class="result-card">
+      <div class="result-symbol">♡</div>
+
+      <div class="eyebrow">New status unlocked</div>
+
+      <h2>07 January 2027</h2>
+
+      <p>
+        Really? So, it's us now.
+      </p>
+
+      <p>
+        I'm happy that I get to call you mine, sayang. 
+        Thank you for choosing me.
+      </p>
+
+      <p>
+        I guess this is where we start writing something new. 
+        Terima kasih sudah memilih untuk berjalan bersama. 
+        Aku ga tahu akan seperti apa setiap halaman ke depannya, 
+        but I hope we can fill them with honesty, patience,
+        and effort from both sides. Let's take care of this, okay?
+      </p>
+
+      <div class="signature">— I Love You, Hansel Benedict.</div>
+
+      <button class="btn primary" onclick="closeResult('yesResult')">
+        AWW, OKAY ♡
+      </button>
+    </div>
+
+    <!-- SCREENSHOT REQUEST: SEPARATE BOX -->
+
+    <div class="screenshot-note">
+      <span class="note-label">A LITTLE REQUEST ♡</span>
+
+      <p>
+        Before you leave, there's one little thing.
+      </p>
+
+      <p>
+        Take a screenshot of this page, the answer you've chosen,
+        and send it to me in our private chat.
+      </p>
+
+      <p>
+        I'd like to keep this moment, whatever your answer may be. ♡
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- NO RESULT -->
+
+<div class="result-overlay" id="noResult">
+  <div class="result-content">
+
+    <div class="result-card">
+      <div class="result-symbol">♡</div>
+
+      <div class="eyebrow">Still, thank you</div>
+
+      <h2>It's alright, El.</h2>
+
+      <p>
+        Terima kasih sudah membaca semuanya sampai akhir
+        dan memberikan jawaban yang jujur.
+
+        Aku mungkin berharap jawabannya berbeda, but I respect
+        what you feel. Aku nggak ingin kamu menerima sesuatu
+        hanya karena takut mengecewakan aku.
+
+        Perasaan bukan sesuatu yang seharusnya dipaksakan,
+        dan keputusan seperti ini layak datang dari hati
+        yang benar-benar yakin.
+
+        Whatever your answer is, thank you for being part
+        of this chapter of my life.
+
+        I'll always appreciate the honesty.
+      </p>
+
+      <div class="signature">— Hayes</div>
+
+      <button class="btn" onclick="closeResult('noResult')">
+        I UNDERSTAND
+      </button>
+    </div>
+
+    <!-- SCREENSHOT REQUEST: SEPARATE BOX -->
+
+    <div class="screenshot-note">
+      <span class="note-label">A LITTLE REQUEST ♡</span>
+
+      <p>
+        Before you leave, there's one little thing.
+      </p>
+
+      <p>
+        Take a screenshot of this page, the answer you've chosen,
+        and send it to me on IRC.
+      </p>
+
+      <p>
+        I'd like to keep this moment, whatever your answer may be. ♡
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let currentPage = 1;
+const totalPages = 5;
+let answerChosen = false;
+
+const pages = document.querySelectorAll(".page");
+
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function updatePage() {
+
+  pages.forEach((page,index) => {
+    page.classList.toggle("active",index === currentPage - 1);
+  });
+
+  const progress = (currentPage / totalPages) * 100;
+
+  progressFill.style.width = progress + "%";
+
+  const number = String(currentPage).padStart(2,"0");
+  const total = String(totalPages).padStart(2,"0");
+
+  progressText.textContent = number + " / " + total;
+
+  prevBtn.disabled = currentPage === 1;
+
+  nextBtn.style.display =
+    currentPage === totalPages ? "none" : "block";
+
+  if (currentPage === 3) {
+    revealTimeline();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function changePage(direction) {
+
+  if (answerChosen) return;
+
+  const nextPage = currentPage + direction;
+
+  if (nextPage < 1 || nextPage > totalPages) return;
+
+  currentPage = nextPage;
+
+  updatePage();
+}
+
+/* TIMELINE REVEAL */
+
+function revealTimeline() {
+
+  const items = document.querySelectorAll(".story-item");
+
+  items.forEach((item,index) => {
+
+    setTimeout(() => {
+      item.classList.add("show");
+    },index * 350);
+
+  });
+}
+
+/* YES: LOVE BURST */
+
+function launchHearts() {
+
+  const container = document.getElementById("celebration");
+
+  container.innerHTML = "";
+  container.classList.add("active");
+
+  const hearts = ["♡","♥","❤","💕","💗","💖"];
+
+  for (let i = 0; i < 75; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+
+    heart.textContent =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    const angle = Math.random() * Math.PI * 2;
+
+    const distance = 120 + Math.random() * 650;
+
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance - 100;
+
+    heart.style.setProperty("--x",x + "px");
+    heart.style.setProperty("--y",y + "px");
+
+    heart.style.setProperty(
+      "--scale",
+      .5 + Math.random() * 1.3
+    );
+
+    heart.style.setProperty(
+      "--rotate",
+      (Math.random() * 100 - 50) + "deg"
+    );
+
+    heart.style.setProperty(
+      "--duration",
+      (2.5 + Math.random() * 3) + "s"
+    );
+
+    heart.style.fontSize =
+      (15 + Math.random() * 25) + "px";
+
+    container.appendChild(heart);
+  }
+}
+
+/* NO: FALLING FLOWERS */
+
+function launchSoftParticles() {
+
+  const container = document.getElementById("softEnding");
+
+  container.innerHTML = "";
+  container.classList.add("active");
+
+  const flowers = ["✿","❀","🌸","❁","♡"];
+
+  for (let i = 0; i < 55; i++) {
+
+    const petal = document.createElement("span");
+
+    petal.className = "petal";
+
+    petal.textContent =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    petal.style.left = Math.random() * 100 + "%";
+
+    petal.style.setProperty(
+      "--drift",
+      (Math.random() * 100 - 50) + "px"
+    );
+
+    petal.style.setProperty(
+      "--drift-end",
+      (Math.random() * 180 - 90) + "px"
+    );
+
+    petal.style.setProperty(
+      "--duration",
+      (5 + Math.random() * 6) + "s"
+    );
+
+    petal.style.fontSize =
+      (13 + Math.random() * 18) + "px";
+
+    container.appendChild(petal);
+  }
+}
+
+/* ANSWER HANDLER */
+
+function chooseAnswer(answer) {
+
+  if (answerChosen) return;
+
+  answerChosen = true;
+
+  const buttons = document.querySelectorAll(".answer-buttons .btn");
+
+  buttons.forEach(button => {
+    button.disabled = true;
+  });
+
+  if (answer === "yes") {
+
+    launchHearts();
+
+    setTimeout(() => {
+
+      document.getElementById("yesResult").classList.add("active");
+
+    },1000);
+
+  }
+
+  else if (answer === "no") {
+
+    launchSoftParticles();
+
+    setTimeout(() => {
+
+      document.getElementById("noResult").classList.add("active");
+
+    },1000);
+
+  }
+}
+
+/* CLOSE RESULT */
+
+function closeResult(id) {
+
+  document.getElementById(id).classList.remove("active");
+
+  document.getElementById("celebration").classList.remove("active");
+
+  document.getElementById("softEnding").classList.remove("active");
+
+}
+
+/* RANDOM SPARKLES */
+
+function createSparkle() {
+
+  const sparkle = document.createElement("span");
+
+  sparkle.className = "sparkle";
+
+  sparkle.textContent = "✦";
+
+  sparkle.style.left = Math.random() * 100 + "vw";
+
+  sparkle.style.top = (30 + Math.random() * 60) + "vh";
+
+  sparkle.style.fontSize =
+    (7 + Math.random() * 10) + "px";
+
+  sparkle.style.animationDuration =
+    (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  },6000);
+}
+
+setInterval(createSparkle,1400);
+
+/* INITIALIZE */
+
+updatePage();
+
+</script>
+
+</body>
+</html>
